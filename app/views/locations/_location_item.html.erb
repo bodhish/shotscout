@@ -1,0 +1,15 @@
+<%= link_to location_path(location), class: "flex items-center gap-3.5 py-3.5 px-3 rounded-[10px] min-h-[48px] active:bg-cream-dark transition-colors" do %>
+  <div class="w-[42px] h-[42px] rounded-[6px] bg-terracotta-light border border-terracotta-border flex items-center justify-center text-xs font-bold text-terracotta shrink-0">
+    <%= location.name.split.map(&:first).first(2).join.upcase %>
+  </div>
+  <div class="flex-1 min-w-0">
+    <div class="font-serif text-[17px] text-stone-900 truncate"><%= location.name %></div>
+    <div class="text-[13px] text-stone-500 mt-0.5">
+      <%= location.place_types&.map(&:capitalize)&.first(2)&.join(" · ") %>
+    </div>
+  </div>
+  <span class="text-[13px] font-semibold text-terracotta whitespace-nowrap">
+    <%= location.plans_count %> <%= "plan".pluralize(location.plans_count) %>
+  </span>
+  <span class="text-stone-400 text-base">&rsaquo;</span>
+<% end %>

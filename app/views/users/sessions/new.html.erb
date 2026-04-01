@@ -1,0 +1,41 @@
+<% content_for(:title, "Sign in — ShotScout") %>
+
+<div class="flex flex-col items-center justify-center min-h-dvh px-6">
+  <div class="w-full max-w-sm">
+    <div class="text-center mb-8">
+      <h1 class="font-serif text-3xl mb-1">Shot<span class="text-terracotta">Scout</span></h1>
+      <p class="text-sm text-stone-500">Sign in to generate plans and start shooting.</p>
+    </div>
+
+    <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+        <div class="mb-4">
+          <%= f.label :email, class: "block text-xs font-semibold uppercase tracking-[0.08em] text-stone-500 mb-1.5" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email",
+            class: "w-full h-12 px-4 bg-cream border border-stone-200 rounded-[10px] text-[15px] text-stone-900 outline-none focus:border-terracotta focus:ring-[3px] focus:ring-terracotta/10 transition" %>
+        </div>
+
+        <div class="mb-4">
+          <%= f.label :password, class: "block text-xs font-semibold uppercase tracking-[0.08em] text-stone-500 mb-1.5" %>
+          <%= f.password_field :password, autocomplete: "current-password",
+            class: "w-full h-12 px-4 bg-cream border border-stone-200 rounded-[10px] text-[15px] text-stone-900 outline-none focus:border-terracotta focus:ring-[3px] focus:ring-terracotta/10 transition" %>
+        </div>
+
+        <% if devise_mapping.rememberable? %>
+          <div class="flex items-center gap-2 mb-5">
+            <%= f.check_box :remember_me, class: "w-4 h-4 accent-terracotta" %>
+            <%= f.label :remember_me, class: "text-sm text-stone-500" %>
+          </div>
+        <% end %>
+
+        <%= f.submit "Sign In",
+          class: "w-full h-12 bg-terracotta hover:bg-terracotta-dark text-white rounded-[10px] font-bold text-[15px] cursor-pointer transition" %>
+      <% end %>
+    </div>
+
+    <div class="text-center mt-5 text-sm text-stone-500">
+      Don't have an account?
+      <%= link_to "Sign up", new_registration_path(resource_name), class: "text-terracotta font-medium hover:underline" %>
+    </div>
+  </div>
+</div>

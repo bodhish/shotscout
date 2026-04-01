@@ -1,0 +1,57 @@
+<% content_for(:title, "Sign up — ShotScout") %>
+
+<div class="flex flex-col items-center justify-center min-h-dvh px-6">
+  <div class="w-full max-w-sm">
+    <div class="text-center mb-8">
+      <h1 class="font-serif text-3xl mb-1">Shot<span class="text-terracotta">Scout</span></h1>
+      <p class="text-sm text-stone-500">Create an account to start building shoot plans.</p>
+    </div>
+
+    <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+        <% if resource.errors.any? %>
+          <div class="bg-red-50 border border-red-200 rounded-[10px] p-3 mb-4 text-sm text-red-800">
+            <% resource.errors.full_messages.each do |msg| %>
+              <p><%= msg %></p>
+            <% end %>
+          </div>
+        <% end %>
+
+        <div class="mb-4">
+          <%= f.label :username, class: "block text-xs font-semibold uppercase tracking-[0.08em] text-stone-500 mb-1.5" %>
+          <%= f.text_field :username, autofocus: true, autocomplete: "username", placeholder: "bodhish",
+            class: "w-full h-12 px-4 bg-cream border border-stone-200 rounded-[10px] text-[15px] text-stone-900 placeholder-stone-400 outline-none focus:border-terracotta focus:ring-[3px] focus:ring-terracotta/10 transition" %>
+        </div>
+
+        <div class="mb-4">
+          <%= f.label :email, class: "block text-xs font-semibold uppercase tracking-[0.08em] text-stone-500 mb-1.5" %>
+          <%= f.email_field :email, autocomplete: "email",
+            class: "w-full h-12 px-4 bg-cream border border-stone-200 rounded-[10px] text-[15px] text-stone-900 outline-none focus:border-terracotta focus:ring-[3px] focus:ring-terracotta/10 transition" %>
+        </div>
+
+        <div class="mb-4">
+          <%= f.label :password, class: "block text-xs font-semibold uppercase tracking-[0.08em] text-stone-500 mb-1.5" %>
+          <% if @minimum_password_length %>
+            <p class="text-xs text-stone-400 mb-1"><%= @minimum_password_length %> characters minimum</p>
+          <% end %>
+          <%= f.password_field :password, autocomplete: "new-password",
+            class: "w-full h-12 px-4 bg-cream border border-stone-200 rounded-[10px] text-[15px] text-stone-900 outline-none focus:border-terracotta focus:ring-[3px] focus:ring-terracotta/10 transition" %>
+        </div>
+
+        <div class="mb-5">
+          <%= f.label :password_confirmation, class: "block text-xs font-semibold uppercase tracking-[0.08em] text-stone-500 mb-1.5" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password",
+            class: "w-full h-12 px-4 bg-cream border border-stone-200 rounded-[10px] text-[15px] text-stone-900 outline-none focus:border-terracotta focus:ring-[3px] focus:ring-terracotta/10 transition" %>
+        </div>
+
+        <%= f.submit "Create Account",
+          class: "w-full h-12 bg-terracotta hover:bg-terracotta-dark text-white rounded-[10px] font-bold text-[15px] cursor-pointer transition" %>
+      <% end %>
+    </div>
+
+    <div class="text-center mt-5 text-sm text-stone-500">
+      Already have an account?
+      <%= link_to "Sign in", new_session_path(resource_name), class: "text-terracotta font-medium hover:underline" %>
+    </div>
+  </div>
+</div>

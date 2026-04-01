@@ -1,0 +1,114 @@
+<% content_for(:title, "New Plan — #{@location.name}") %>
+
+<nav class="flex items-center gap-3 px-5 py-3 sticky top-0 z-50 bg-cream/90 backdrop-blur-lg border-b border-stone-200">
+  <%= link_to location_path(@location), class: "w-12 h-12 flex items-center justify-center text-terracotta text-xl rounded-[6px] active:bg-terracotta-light" do %>
+    &larr;
+  <% end %>
+  <div>
+    <div class="font-semibold text-base">New Shoot Plan</div>
+    <div class="text-[13px] text-stone-500"><%= @location.name %></div>
+  </div>
+</nav>
+
+<%= form_with model: @plan, url: location_plans_path(@location), class: "flex flex-col flex-1" do |f| %>
+  <div class="flex-1 overflow-y-auto px-6 pt-5 pb-28" data-controller="pill-select">
+
+    <div class="mb-7">
+      <label class="block text-xs font-semibold uppercase tracking-[0.08em] text-stone-500 mb-2.5">What are you shooting?</label>
+      <div class="flex flex-wrap gap-2" data-pill-select-target="group" data-field="plan[video_intent]">
+        <% %w[cinematic_reel travel_memory food_vlog event wedding talking_head youtube_short practice].each do |intent| %>
+          <button type="button"
+            class="pill-btn min-h-12 px-4 bg-white border border-stone-200 rounded-full text-sm text-stone-500 transition data-[selected]:bg-terracotta-light data-[selected]:border-terracotta data-[selected]:text-terracotta data-[selected]:font-medium"
+            data-action="click->pill-select#select"
+            data-value="<%= intent %>"
+            ><%= intent.humanize %></button>
+        <% end %>
+      </div>
+      <%= f.hidden_field :video_intent, data: { pill_select_target: "input" } %>
+    </div>
+
+    <div class="mb-7">
+      <label class="block text-xs font-semibold uppercase tracking-[0.08em] text-stone-500 mb-2.5">Vibe</label>
+      <div class="flex flex-wrap gap-2" data-pill-select-target="group" data-field="plan[vibe]">
+        <% %w[cinematic raw energetic moody warm documentary].each do |vibe| %>
+          <button type="button"
+            class="pill-btn min-h-12 px-4 bg-white border border-stone-200 rounded-full text-sm text-stone-500 transition data-[selected]:bg-terracotta-light data-[selected]:border-terracotta data-[selected]:text-terracotta data-[selected]:font-medium"
+            data-action="click->pill-select#select"
+            data-value="<%= vibe %>"
+            ><%= vibe.capitalize %></button>
+        <% end %>
+      </div>
+      <%= f.hidden_field :vibe, data: { pill_select_target: "input" } %>
+    </div>
+
+    <div class="mb-7">
+      <label class="block text-xs font-semibold uppercase tracking-[0.08em] text-stone-500 mb-2.5">
+        Camera <span class="font-normal text-stone-400 normal-case tracking-normal">(pick all that apply)</span>
+      </label>
+      <div class="flex flex-wrap gap-2" data-pill-select-target="multiGroup" data-field="plan[camera_types][]">
+        <% %w[phone mirrorless phone_gimbal action_cam].each do |cam| %>
+          <button type="button"
+            class="pill-btn min-h-12 px-4 bg-white border border-stone-200 rounded-full text-sm text-stone-500 transition data-[selected]:bg-terracotta-light data-[selected]:border-terracotta data-[selected]:text-terracotta data-[selected]:font-medium"
+            data-action="click->pill-select#toggleMulti"
+            data-value="<%= cam %>"
+            ><%= cam.humanize %></button>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="mb-7">
+      <label class="block text-xs font-semibold uppercase tracking-[0.08em] text-stone-500 mb-2.5">Skill level</label>
+      <div class="flex flex-wrap gap-2" data-pill-select-target="group" data-field="plan[skill_level]">
+        <% %w[beginner intermediate experienced].each do |level| %>
+          <button type="button"
+            class="pill-btn min-h-12 px-4 bg-white border border-stone-200 rounded-full text-sm text-stone-500 transition data-[selected]:bg-terracotta-light data-[selected]:border-terracotta data-[selected]:text-terracotta data-[selected]:font-medium"
+            data-action="click->pill-select#select"
+            data-value="<%= level %>"
+            ><%= level.capitalize %></button>
+        <% end %>
+      </div>
+      <%= f.hidden_field :skill_level, data: { pill_select_target: "input" } %>
+    </div>
+
+    <div class="mb-7">
+      <label class="block text-xs font-semibold uppercase tracking-[0.08em] text-stone-500 mb-2.5">Solo or with subject</label>
+      <div class="flex flex-wrap gap-2" data-pill-select-target="group" data-field="plan[solo_or_group]">
+        <% %w[solo one_person group].each do |sg| %>
+          <button type="button"
+            class="pill-btn min-h-12 px-4 bg-white border border-stone-200 rounded-full text-sm text-stone-500 transition data-[selected]:bg-terracotta-light data-[selected]:border-terracotta data-[selected]:text-terracotta data-[selected]:font-medium"
+            data-action="click->pill-select#select"
+            data-value="<%= sg %>"
+            ><%= sg.humanize %></button>
+        <% end %>
+      </div>
+      <%= f.hidden_field :solo_or_group, data: { pill_select_target: "input" } %>
+    </div>
+
+    <div class="mb-7">
+      <label class="block text-xs font-semibold uppercase tracking-[0.08em] text-stone-500 mb-2.5">Time of day</label>
+      <div class="flex flex-wrap gap-2" data-pill-select-target="group" data-field="plan[time_of_day]">
+        <% %w[dawn morning midday afternoon golden_hour sunset blue_hour night].each do |tod| %>
+          <button type="button"
+            class="pill-btn min-h-12 px-4 bg-white border border-stone-200 rounded-full text-sm text-stone-500 transition data-[selected]:bg-terracotta-light data-[selected]:border-terracotta data-[selected]:text-terracotta data-[selected]:font-medium"
+            data-action="click->pill-select#select"
+            data-value="<%= tod %>"
+            ><%= tod.humanize %></button>
+        <% end %>
+      </div>
+      <%= f.hidden_field :time_of_day, data: { pill_select_target: "input" } %>
+    </div>
+
+    <div class="mb-7">
+      <label class="block text-xs font-semibold uppercase tracking-[0.08em] text-stone-500 mb-2.5">Anything specific?</label>
+      <%= f.text_area :specific_request,
+        placeholder: "e.g. Chinese fishing nets at sunset, focus on textures...",
+        class: "w-full min-h-20 p-3.5 bg-white border border-stone-200 rounded-[10px] text-[15px] text-stone-900 placeholder-stone-400 outline-none focus:border-terracotta focus:ring-[3px] focus:ring-terracotta/10 transition resize-y" %>
+    </div>
+  </div>
+
+  <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] px-6 py-3 bg-gradient-to-t from-cream via-cream to-transparent z-50"
+       style="padding-bottom: max(12px, env(safe-area-inset-bottom));">
+    <%= f.submit "Generate Plan",
+      class: "flex items-center justify-center gap-2 w-full h-[52px] bg-terracotta hover:bg-terracotta-dark text-white rounded-[10px] font-bold text-base cursor-pointer transition active:scale-[0.97]" %>
+  </div>
+<% end %>

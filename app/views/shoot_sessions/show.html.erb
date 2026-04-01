@@ -1,0 +1,97 @@
+<% content_for(:title, "Shooting — #{@plan.title}") %>
+
+<% if params[:view] == "complete" %>
+  <!-- Completion Screen -->
+  <div class="flex flex-col items-center justify-center min-h-dvh px-10 text-center bg-cream">
+    <div class="w-[72px] h-[72px] rounded-full bg-terracotta-light border-2 border-terracotta flex items-center justify-center text-3xl text-terracotta mb-5 animate-[popIn_0.5s_cubic-bezier(0.16,1,0.3,1)]">
+      &#10003;
+    </div>
+    <h1 class="font-serif text-[28px] mb-1.5">You nailed it.</h1>
+    <p class="text-sm text-stone-500 mb-8">
+      <%= @plan.title %> at <%= @plan.location.name %>
+    </p>
+
+    <div class="flex gap-10 mb-9">
+      <div class="text-center">
+        <div class="font-serif text-4xl text-terracotta"><%= @session.shots_completed %></div>
+        <div class="text-[11px] font-semibold text-stone-400 uppercase tracking-[0.06em]">Captured</div>
+      </div>
+      <div class="text-center">
+        <div class="font-serif text-4xl text-terracotta"><%= @session.shots_skipped %></div>
+        <div class="text-[11px] font-semibold text-stone-400 uppercase tracking-[0.06em]">Skipped</div>
+      </div>
+    </div>
+
+    <div class="w-full max-w-[300px] flex flex-col gap-2.5">
+      <%= link_to plan_path(@plan), class: "h-[52px] bg-terracotta text-white rounded-[10px] font-bold text-[15px] flex items-center justify-center" do %>
+        Rate This Plan
+      <% end %>
+      <%= link_to location_path(@plan.location), class: "h-12 border border-stone-200 text-stone-500 rounded-[10px] font-medium text-sm flex items-center justify-center" do %>
+        Try Another Style
+      <% end %>
+    </div>
+
+    <p class="mt-6 text-[13px] text-stone-400 italic">
+      Your plan is now available for other creators at <%= @plan.location.name %>.
+    </p>
+  </div>
+
+  <style>
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+<% else %>
+  <!-- Shoot Mode -->
+  <div class="min-h-dvh bg-black text-white flex flex-col" data-controller="shoot-mode"
+       data-shoot-mode-shots-value='<%= @shots.map { |s| { position: s.position, name: s.shot_name, instruction: "#{s.framing}. #{s.camera_movement}", duration: "#{s.duration_seconds} seconds", purpose: s.purpose, pro_tip: s.pro_tip } }.to_json %>'
+       data-shoot-mode-plan-id-value="<%= @plan.id %>"
+       data-shoot-mode-session-path-value="<%= plan_shoot_session_path(@plan) %>">
+
+    <div class="px-6 pt-4 pb-2">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-semibold tracking-[0.06em] uppercase text-white/40"
+              data-shoot-mode-target="counter">Shot 1 of <%= @shots.count %></span>
+        <%= link_to plan_path(@plan), class: "w-12 h-12 flex items-center justify-center text-white/40 text-xl" do %>
+          &times;
+        <% end %>
+      </div>
+      <div class="h-[3px] bg-[#333] rounded-sm overflow-hidden">
+        <div class="h-full bg-terracotta rounded-sm transition-[width] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]"
+             data-shoot-mode-target="progressBar"
+             style="width: <%= (1.0 / @shots.count * 100).round(1) %>%"></div>
+      </div>
+    </div>
+
+    <div class="flex-1 flex flex-col items-center justify-center px-8 text-center transition-[opacity,transform] duration-150"
+         data-shoot-mode-target="content">
+      <h2 class="font-serif text-[34px] leading-[1.15] mb-3" data-shoot-mode-target="shotName">
+        <%= @shots.first.shot_name %>
+      </h2>
+      <p class="text-[17px] text-white/65 leading-relaxed mb-2" data-shoot-mode-target="instruction">
+        <%= @shots.first.framing %>. <%= @shots.first.camera_movement %>
+      </p>
+      <p class="text-[15px] font-semibold text-terracotta" data-shoot-mode-target="duration">
+        <%= @shots.first.duration_seconds %> seconds
+      </p>
+
+      <button class="mt-6 text-[13px] text-white/30 px-4 py-2"
+              data-action="click->shoot-mode#toggleWhy"
+              data-shoot-mode-target="whyToggle">
+        Why this shot?
+      </button>
+      <p class="hidden mt-2 text-sm text-white/50 leading-relaxed max-w-[300px]"
+         data-shoot-mode-target="whyText">
+        <%= @shots.first.purpose %>
+      </p>
+    </div>
+
+    <div class="flex gap-3 px-6 py-4" style="padding-bottom: max(24px, env(safe-area-inset-bottom));">
+      <button class="flex-1 h-14 bg-[#1a1a1a] border border-[#333] rounded-[10px] text-white/50 font-semibold text-[15px]"
+              data-action="click->shoot-mode#skip">Skip</button>
+      <button class="flex-[2] h-14 bg-terracotta rounded-[10px] text-white font-bold text-base active:scale-[0.97] transition-transform"
+              data-action="click->shoot-mode#done">Done</button>
+    </div>
+  </div>
+<% end %>
