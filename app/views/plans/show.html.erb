@@ -1,0 +1,122 @@
+<% content_for(:title, "#{@plan.title} — ShotScout") %>
+
+<nav class="flex items-center gap-3 px-5 py-3 sticky top-0 z-50 bg-cream/90 backdrop-blur-lg border-b border-stone-200">
+  <%= link_to location_path(@location), class: "w-12 h-12 flex items-center justify-center text-terracotta text-xl rounded-[6px] active:bg-terracotta-light" do %>
+    &larr;
+  <% end %>
+  <div class="font-semibold text-base">Storyboard</div>
+</nav>
+
+<% if @plan.generation_status == "completed" %>
+  <div class="px-6 pt-5">
+    <h1 class="font-serif text-[28px] leading-[1.15]"><%= @plan.title %></h1>
+
+    <% if @plan.hook.present? %>
+      <div class="font-serif text-[17px] italic text-stone-500 border-l-2 border-terracotta pl-3.5 my-3 leading-relaxed">
+        "<%= @plan.hook %>"
+      </div>
+    <% end %>
+
+    <div class="flex items-center gap-2.5 text-[13px] text-stone-500 mb-2.5">
+      <span>by <strong class="font-medium text-stone-900"><%= @plan.user&.username || "@shotscout" %></strong></span>
+      <span class="text-stone-300">&middot;</span>
+      <span><%= @plan.shots.count %> shots</span>
+      <span class="text-stone-300">&middot;</span>
+      <span><%= @plan.total_duration_seconds %>s</span>
+      <% if @plan.average_rating > 0 %>
+        <span class="text-stone-300">&middot;</span>
+        <span class="font-semibold text-terracotta tabular-nums"><%= @plan.average_rating.round(1) %></span>
+      <% end %>
+    </div>
+
+    <div class="flex gap-1 flex-wrap mb-4">
+      <% @plan.tags.each do |tag| %>
+        <span class="text-[11px] text-stone-500 bg-cream-dark px-2 py-0.5 rounded-full"><%= tag.name %></span>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="px-4 pb-24">
+    <% @plan.shots.each do |shot| %>
+      <div class="flex gap-3.5 py-3.5 px-2 border-b border-stone-200 last:border-b-0">
+        <div class="w-7 h-7 rounded-[6px] bg-terracotta text-white text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+          <%= shot.position %>
+        </div>
+        <div class="flex-1">
+          <div class="font-serif text-base leading-snug mb-0.5"><%= shot.shot_name %></div>
+          <div class="text-[13px] text-stone-500 mb-0.5"><%= shot.camera_movement %></div>
+          <div class="text-xs font-semibold text-stone-400"><%= shot.duration_seconds %> sec</div>
+
+          <% if shot.purpose.present? %>
+            <details class="mt-1.5">
+              <summary class="text-xs text-stone-400 cursor-pointer hover:text-stone-500">Why this shot?</summary>
+              <p class="text-[13px] text-stone-500 mt-1 leading-relaxed"><%= shot.purpose %></p>
+              <% if shot.pro_tip.present? %>
+                <p class="text-[13px] text-stone-500 mt-1"><strong class="text-stone-700">Tip:</strong> <%= shot.pro_tip %></p>
+              <% end %>
+            </details>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if @plan.edit_notes.present? && @plan.edit_notes.any? %>
+      <details class="mt-6 bg-white border border-stone-200 rounded-2xl p-4">
+        <summary class="text-xs font-semibold uppercase tracking-[0.08em] text-stone-400 cursor-pointer">Edit Notes</summary>
+        <div class="mt-3 space-y-2 text-[13px] text-stone-600">
+          <% @plan.edit_notes.each do |key, value| %>
+            <div><strong class="text-stone-700"><%= key.humanize %>:</strong> <%= value %></div>
+          <% end %>
+        </div>
+      </details>
+    <% end %>
+
+    <% if @shoot_sessions_count > 0 %>
+      <div class="mt-6 text-center text-[13px] text-stone-400">
+        <%= @shoot_sessions_count %> <%= "creator".pluralize(@shoot_sessions_count) %> shot this plan
+      </div>
+    <% end %>
+
+    <% if user_signed_in? %>
+      <%= render "ratings/form", plan: @plan %>
+    <% end %>
+  </div>
+
+  <div class="sticky bottom-0 px-5 py-3 bg-gradient-to-t from-cream via-cream to-transparent z-50"
+       style="padding-bottom: max(12px, env(safe-area-inset-bottom));">
+    <% if user_signed_in? %>
+      <%= button_to plan_shoot_session_path(@plan),
+        method: :post,
+        class: "flex items-center justify-center gap-2.5 w-full h-14 bg-terracotta hover:bg-terracotta-dark text-white rounded-[10px] font-bold text-[17px] transition active:scale-[0.97]" do %>
+        Start Shooting &rarr;
+      <% end %>
+    <% else %>
+      <%= link_to new_user_session_path, class: "flex items-center justify-center gap-2 w-full h-14 bg-terracotta hover:bg-terracotta-dark text-white rounded-[10px] font-bold text-base transition active:scale-[0.97]" do %>
+        Sign in to Start Shooting
+      <% end %>
+    <% end %>
+  </div>
+
+<% elsif @plan.generation_status.in?(%w[pending generating]) %>
+  <!-- Generation in progress -->
+  <div id="plan_generation_area" class="flex flex-col items-center justify-center min-h-[60vh] px-10 text-center">
+    <%= turbo_stream_from "plan_generation_#{@plan.id}" %>
+    <div class="w-14 h-14 border-2 border-stone-200 border-t-terracotta rounded-full animate-spin mb-7"></div>
+    <div id="generation_step" class="text-base text-stone-500">
+      Preparing your shoot plan...
+    </div>
+    <p class="text-xs text-stone-400 mt-4">This usually takes 5-10 seconds</p>
+  </div>
+
+<% else %>
+  <!-- Generation failed -->
+  <div id="plan_generation_area" class="flex flex-col items-center justify-center min-h-[60vh] px-10 text-center">
+    <p class="text-xl mb-3">😔</p>
+    <p class="text-stone-700 font-medium mb-1">Something went wrong</p>
+    <p class="text-sm text-stone-500 mb-6">Plan generation failed. This is rare.</p>
+    <%= link_to new_location_plan_path(@location), class: "px-6 h-12 bg-terracotta text-white rounded-[10px] font-semibold text-sm inline-flex items-center" do %>
+      Try Again
+    <% end %>
+    <%= link_to "Go Back", location_path(@location), class: "text-sm text-stone-500 mt-3 underline" %>
+  </div>
+<% end %>

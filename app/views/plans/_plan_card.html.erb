@@ -1,0 +1,18 @@
+<%= link_to plan_path(plan), class: "block bg-white border border-stone-200 rounded-2xl p-[18px] mb-2.5 shadow-sm hover:shadow-md hover:border-stone-300 transition active:shadow-md" do %>
+  <div class="flex justify-between items-start mb-1">
+    <h3 class="font-serif text-xl leading-snug text-stone-900"><%= plan.title %></h3>
+    <span class="text-sm font-semibold text-terracotta tabular-nums shrink-0 ml-3">
+      <%= plan.average_rating > 0 ? plan.average_rating.round(1) : "—" %>
+    </span>
+  </div>
+  <div class="text-[13px] text-stone-500 mb-2.5">
+    by <strong class="font-medium text-stone-900"><%= plan.user&.username || "@shotscout" %></strong>
+    &middot; <%= plan.shots.count %> shots
+    &middot; <%= plan.total_duration_seconds %>s
+  </div>
+  <div class="flex gap-1 flex-wrap">
+    <% plan.tags.limit(4).each do |tag| %>
+      <span class="text-[11px] text-stone-500 bg-cream-dark px-2 py-0.5 rounded-full"><%= tag.name %></span>
+    <% end %>
+  </div>
+<% end %>

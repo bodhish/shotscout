@@ -1,0 +1,22 @@
+<%= form_with model: Rating.new, url: plan_ratings_path(plan), class: "bg-white border border-stone-200 rounded-2xl p-5 mt-6" do |f| %>
+  <div class="text-xs font-semibold uppercase tracking-[0.08em] text-stone-400 mb-3">Rate this plan</div>
+
+  <div class="flex gap-1 mb-3" data-controller="star-rating">
+    <% (1..5).each do |i| %>
+      <button type="button"
+        class="w-10 h-10 text-xl text-stone-300 hover:text-terracotta transition cursor-pointer"
+        data-action="click->star-rating#rate"
+        data-star-rating-target="star"
+        data-value="<%= i %>">&#9733;</button>
+    <% end %>
+    <%= f.hidden_field :score, value: "", data: { star_rating_target: "input" } %>
+  </div>
+
+  <%= f.text_area :note,
+    placeholder: "Optional: one-line note for other creators...",
+    rows: 2,
+    class: "w-full p-3 bg-cream border border-stone-200 rounded-[10px] text-sm text-stone-900 placeholder-stone-400 outline-none focus:border-terracotta transition resize-none mb-3" %>
+
+  <%= f.submit "Submit Rating",
+    class: "w-full h-12 bg-terracotta text-white rounded-[10px] font-semibold text-sm cursor-pointer hover:bg-terracotta-dark transition" %>
+<% end %>

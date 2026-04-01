@@ -1,0 +1,9 @@
+<div class="flex flex-col items-center justify-center min-h-[60vh] px-10 text-center">
+  <p class="text-xl mb-3">😔</p>
+  <p class="text-stone-700 font-medium mb-1">Something went wrong</p>
+  <p class="text-sm text-stone-500 mb-6">Plan generation failed. This is rare.</p>
+  <%= link_to new_location_plan_path(location), class: "px-6 h-12 bg-terracotta text-white rounded-[10px] font-semibold text-sm inline-flex items-center" do %>
+    Try Again
+  <% end %>
+  <%= link_to "Go Back", location_path(location), class: "text-sm text-stone-500 mt-3 underline" %>
+</div>
