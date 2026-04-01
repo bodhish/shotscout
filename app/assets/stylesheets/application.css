@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* ShotScout Design System — Warm Documentary */
+@theme {
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  --color-cream: #FAF7F2;
+  --color-cream-dark: #F5F0E8;
+  --color-terracotta: #C2410C;
+  --color-terracotta-dark: #9A3412;
+  --color-terracotta-light: #FFF7ED;
+  --color-terracotta-border: #FDBA74;
+}
